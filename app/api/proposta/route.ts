@@ -1,0 +1,1 @@
+export async function POST(request:Request){const body=await request.json().catch(()=>null);if(!body)return Response.json({ok:false,message:"Dados inválidos"},{status:400});return Response.json({ok:true,message:"Solicitação recebida em ambiente de demonstração."})}

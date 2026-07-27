@@ -45,7 +45,7 @@ export const pageContent: Record<string, {eyebrow: string; title: string; intro:
   "faq": { eyebrow: "PERGUNTAS FREQUENTES", title: "Respostas claras para decidir com tranquilidade.", intro: "Conheça os pontos principais sobre avaliação, implantação e operação de uma TheoBem." },
   "contato": { eyebrow: "FALE COM A THEOBEM", title: "Vamos conversar sobre o seu condomínio?", intro: "Conte um pouco sobre o espaço e nossa equipe poderá conduzir uma avaliação inicial." },
   "solicitar-proposta": { eyebrow: "AVALIAÇÃO COMERCIAL", title: "O próximo passo começa aqui.", intro: "Preencha as informações para que a equipe TheoBem conheça o perfil do seu condomínio." },
-  "privacidade": { eyebrow: "PRIVACIDADE", title: "Seus dados merecem cuidado.", intro: "Esta página está preparada para receber a política de privacidade oficial da TheoBem antes da publicação definitiva." },
+  "privacidade": { eyebrow: "PRIVACIDADE", title: "Seus dados merecem cuidado.", intro: "Saiba como a TheoBem coleta, utiliza, protege e armazena os dados pessoais tratados em seus canais digitais." },
   "termos": { eyebrow: "TERMOS", title: "Transparência em cada interação.", intro: "Esta página está preparada para receber os termos de uso oficiais da TheoBem antes da publicação definitiva." },
   "obrigado": { eyebrow: "RECEBEMOS SEUS DADOS", title: "Obrigado por conversar com a TheoBem.", intro: "A equipe poderá analisar as informações enviadas e entrar em contato pelo canal indicado." },
 };

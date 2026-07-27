@@ -6,5 +6,5 @@ export const faqs = [
   ["Como funciona o acompanhamento da operação?", "A TheoBem acompanha a organização, o abastecimento e a rotina operacional da unidade."],
   ["Quanto tempo leva a implantação?", "O cronograma depende da análise do espaço e do escopo aprovado. A estimativa é apresentada após a avaliação."],
   ["Existe custo para o condomínio?", "Essa condição depende do modelo comercial aplicável e será esclarecida formalmente durante a avaliação."],
-  ["Quais cidades são atendidas?", "A disponibilidade deve ser confirmada pela equipe TheoBem para cada localização."],
+  ["Quais cidades são atendidas?", "Atendemos a Região Metropolitana do Recife. Para outras localidades, consulte a equipe TheoBem."],
 ] as const;

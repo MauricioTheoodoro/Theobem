@@ -34,7 +34,10 @@ export const videos = [
 ] as const;
 
 export const metrics = [
-  ["—", "Condomínios atendidos"], ["—", "Moradores impactados"], ["—", "Produtos comercializados"], ["—", "Cidades atendidas"],
+  ["Condomínio Opera Classic", "Condomínios atendidos", true],
+  ["360", "Moradores impactados", true],
+  ["—", "Produtos comercializados", false],
+  ["Região Metropolitana de Recife", "Cidades atendidas", true],
 ] as const;
 
 export const pageContent: Record<string, {eyebrow: string; title: string; intro: string}> = {

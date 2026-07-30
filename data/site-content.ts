@@ -36,7 +36,7 @@ export const videos = [
 export const metrics = [
   ["Condomínio Opera Classic", "Condomínios atendidos", true],
   ["360", "Moradores impactados", true],
-  ["—", "Produtos comercializados", false],
+  ["8 mil+ itens vendidos", "Produtos comercializados", true],
   ["Região Metropolitana de Recife", "Cidades atendidas", true],
 ] as const;
 

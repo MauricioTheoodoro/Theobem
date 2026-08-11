@@ -47,16 +47,25 @@ function OfficialVideoModal({onClose}:{onClose:()=>void}) {
 }
 
 function Hero() {
-  const [showVideo,setShowVideo]=useState(false);
-  return <><section className="hero" aria-labelledby="hero-title">
-    <Image src="/stores/theobem-store-hero.jpg" alt="Prateleiras abastecidas de uma unidade TheoBem" fill priority sizes="100vw" className="hero-image" />
+  const [motionAllowed,setMotionAllowed]=useState(false);
+  useEffect(()=>{
+    const preference=window.matchMedia("(prefers-reduced-motion: reduce)");
+    const sync=()=>setMotionAllowed(!preference.matches);
+    sync();
+    preference.addEventListener("change",sync);
+    return()=>preference.removeEventListener("change",sync);
+  },[]);
+  return <section className="hero" aria-labelledby="hero-title">
+    <Image src="/videos/theobem-hero-poster.jpg" alt="Condomínio com uma experiência TheoBem integrada à rotina dos moradores" fill priority sizes="100vw" className="hero-image hero-poster" />
+    {motionAllowed&&<video className="hero-video" autoPlay muted loop playsInline preload="metadata" poster="/videos/theobem-hero-poster.jpg" aria-hidden="true">
+      <source src="/videos/theobem-hero-mobile.mp4" media="(max-width: 700px)" type="video/mp4"/>
+      <source src="/videos/theobem-hero-desktop.mp4" type="video/mp4"/>
+    </video>}
     <div className="hero-shade"/><div className="hero-grain"/>
-    <div className="hero-content"><div className="hero-copy"><span className="eyebrow light">MINIMERCADO AUTÔNOMO NO SEU CONDOMÍNIO</span><h1 id="hero-title">O mercado do seu condomínio.<br/><em>Aberto 24 horas.</em></h1><p>Tecnologia, praticidade e autonomia para transformar a experiência dos moradores.</p><div className="actions"><Link className="button button--lime" href="/solicitar-proposta">Solicitar uma proposta <Arrow /></Link><a className="button button--glass" href="#como-funciona">Ver como funciona</a></div></div>
-      <button className="video-teaser" onClick={()=>setShowVideo(true)} aria-label="Assistir ao vídeo oficial da TheoBem"><span className="play">▶</span><span><b>Conheça a experiência</b><small>Assista ao vídeo oficial da TheoBem</small></span></button>
-    </div>
+    <div className="hero-content"><div className="hero-copy"><span className="eyebrow light hero-reveal hero-reveal--eyebrow">MINIMERCADO AUTÔNOMO NO SEU CONDOMÍNIO</span><h1 id="hero-title"><span className="hero-reveal hero-reveal--title">O mercado do seu condomínio.</span><br/><em className="hero-reveal hero-reveal--accent">Aberto 24 horas.</em></h1><p className="hero-reveal hero-reveal--subtitle">Tecnologia, praticidade e autonomia para transformar a experiência dos moradores.</p><div className="actions hero-reveal hero-reveal--actions"><Link className="button button--lime" href="/solicitar-proposta">Solicitar uma proposta <Arrow /></Link><a className="button button--glass" href="#como-funciona">Ver como funciona</a></div></div></div>
     <div className="benefit-strip">{["Aberto 24 horas","Compra autônoma","Operação acompanhada","Tecnologia","Mais praticidade"].map((x,i)=><span key={x}><i>{String(i+1).padStart(2,"0")}</i>{x}</span>)}</div>
     <a href="#cotidiano" className="scroll-cue" aria-label="Rolar para a próxima seção">Role para descobrir <b>↓</b></a>
-  </section>{showVideo&&<OfficialVideoModal onClose={()=>setShowVideo(false)}/>}</>;
+  </section>;
 }
 
 function DailyMoments() { return <section id="cotidiano" className="section moments"><SectionTitle eyebrow="A VIDA ACONTECE" title="O essencial, na hora em que você precisa." text="Comprar bem também é ganhar tempo."/><div className="moment-grid">{dailyMoments.map(([time,title,text],i)=><article className="moment-card" key={time}><Image src={i===0?"/stores/morning-coffee-apartment.png":i===1?"/stores/theobem-store-entry.jpg":"/stores/theobem-store-snacks.jpg"} alt={i===0?"Morador tomando café da manhã e usando o celular": "Detalhe de uma unidade TheoBem"} fill sizes="(max-width: 760px) 100vw, 33vw" style={i===0?{objectPosition:"center top"}:undefined}/><div/><span>{time}</span><h3>{title}</h3><p>{text}</p></article>)}</div></section> }
